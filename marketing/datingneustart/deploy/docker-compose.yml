@@ -1,0 +1,22 @@
+services:
+  caddy:
+    image: caddy:2-alpine
+    container_name: datingneustart
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./site:/srv/site:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    security_opt:
+      - no-new-privileges:true
+    # Der Container kann sich keine zusätzlichen Rechte holen, die Website
+    # liegt read-only im Container. Es läuft genau ein Prozess: Caddy.
+
+volumes:
+  caddy_data:
+  caddy_config:

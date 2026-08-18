@@ -1,0 +1,357 @@
+<title>Projekt Neustart 40+</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --paper: #FBF8F6;
+    --card: #FFFFFF;
+    --ink: #2A2226;
+    --ink-soft: #6B5D64;
+    --line: #E7DDDF;
+    --wine: #93264A;
+    --wine-deep: #6E1C38;
+    --sand: #F3EAE6;
+    --ok: #2E7D53;
+    --warn: #B4700F;
+  }
+  :root:not([data-theme="light"]) { }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #1D171A;
+      --card: #261F23;
+      --ink: #F0E7EA;
+      --ink-soft: #B3A3AA;
+      --line: #3D3237;
+      --wine: #E06A92;
+      --wine-deep: #F1A0BC;
+      --sand: #2E2529;
+      --ok: #6FBF95;
+      --warn: #E0A659;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #1D171A;
+    --card: #261F23;
+    --ink: #F0E7EA;
+    --ink-soft: #B3A3AA;
+    --line: #3D3237;
+    --wine: #E06A92;
+    --wine-deep: #F1A0BC;
+    --sand: #2E2529;
+    --ok: #6FBF95;
+    --warn: #E0A659;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Public Sans", "Segoe UI", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    margin: 0;
+    padding: 0 20px 80px;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; }
+
+  header.masthead { padding: 64px 0 40px; border-bottom: 3px solid var(--wine); }
+  .eyebrow {
+    font-family: "Spline Sans Mono", monospace;
+    font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--wine); font-weight: 600; margin: 0 0 14px;
+  }
+  h1 {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 700; font-size: clamp(34px, 6vw, 54px);
+    line-height: 1.08; margin: 0 0 18px; text-wrap: balance;
+  }
+  .lede { font-size: 18px; color: var(--ink-soft); max-width: 62ch; margin: 0; }
+  .lede strong { color: var(--ink); }
+
+  section { padding: 44px 0 8px; }
+  h2 {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 600; font-size: 28px; line-height: 1.2;
+    margin: 0 0 6px; text-wrap: balance;
+  }
+  .kicker {
+    font-family: "Spline Sans Mono", monospace;
+    font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ink-soft); font-weight: 500; margin: 0 0 8px;
+  }
+  h3 {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 600; font-size: 19px; margin: 28px 0 8px;
+  }
+  p { max-width: 68ch; margin: 12px 0; }
+  ul { max-width: 68ch; padding-left: 22px; }
+  li { margin: 6px 0; }
+  a { color: var(--wine); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  strong { font-weight: 600; }
+
+  .statgrid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px; margin: 24px 0 8px;
+  }
+  .stat {
+    background: var(--card); border: 1px solid var(--line); border-radius: 6px;
+    padding: 16px 16px 14px;
+  }
+  .stat .num {
+    font-family: "Fraunces", Georgia, serif; font-weight: 700;
+    font-size: 30px; color: var(--wine); line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat .lbl { font-size: 13.5px; color: var(--ink-soft); margin-top: 6px; line-height: 1.45; }
+
+  .callout {
+    background: var(--sand); border-left: 4px solid var(--wine);
+    border-radius: 0 6px 6px 0; padding: 18px 22px; margin: 24px 0;
+  }
+  .callout p { margin: 6px 0; }
+  .callout .kicker { color: var(--wine); }
+
+  .tablewrap { overflow-x: auto; margin: 18px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  th {
+    text-align: left; font-family: "Spline Sans Mono", monospace;
+    font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink-soft); font-weight: 600;
+    padding: 8px 14px 8px 0; border-bottom: 2px solid var(--line);
+  }
+  td { padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .tag {
+    display: inline-block; font-family: "Spline Sans Mono", monospace;
+    font-size: 11px; letter-spacing: 0.06em; font-weight: 600;
+    padding: 2px 9px; border-radius: 99px; white-space: nowrap;
+  }
+  .tag.red { background: color-mix(in srgb, var(--wine) 14%, transparent); color: var(--wine); }
+  .tag.green { background: color-mix(in srgb, var(--ok) 16%, transparent); color: var(--ok); }
+  .tag.amber { background: color-mix(in srgb, var(--warn) 16%, transparent); color: var(--warn); }
+
+  .funnel { display: flex; flex-direction: column; gap: 0; margin: 24px 0; max-width: 680px; }
+  .fstep {
+    background: var(--card); border: 1px solid var(--line); border-radius: 6px;
+    padding: 14px 18px; display: flex; gap: 16px; align-items: baseline;
+  }
+  .fstep + .fstep { margin-top: 10px; position: relative; }
+  .fstep + .fstep::before {
+    content: "↓"; position: absolute; top: -14px; left: 26px;
+    color: var(--wine); font-size: 13px; line-height: 1;
+  }
+  .fstep .price {
+    font-family: "Spline Sans Mono", monospace; font-weight: 600;
+    font-size: 14px; color: var(--wine); min-width: 84px;
+    font-variant-numeric: tabular-nums;
+  }
+  .fstep .what { flex: 1; }
+  .fstep .what b { font-weight: 600; }
+  .fstep .what small { display: block; color: var(--ink-soft); font-size: 13.5px; margin-top: 2px; }
+
+  .modul {
+    display: grid; grid-template-columns: 56px 1fr; gap: 14px;
+    padding: 14px 0; border-bottom: 1px solid var(--line); max-width: 720px;
+  }
+  .modul .mn {
+    font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: 24px;
+    color: var(--wine); font-variant-numeric: tabular-nums;
+  }
+  .modul h4 { margin: 2px 0 4px; font-size: 16px; font-weight: 600; }
+  .modul p { margin: 0; font-size: 14.5px; color: var(--ink-soft); }
+
+  .cols2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+
+  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
+    font-size: 13px; color: var(--ink-soft); }
+  footer p { max-width: none; }
+</style>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">Marktrecherche &amp; Kurskonzept · 4 Recherche-Agenten · August 2026</p>
+  <h1>Projekt Neustart 40+</h1>
+  <p class="lede">Ein Dating-Kurs über Digistore24 — aber nicht noch ein „Frauen ansprechen"-Produkt. Die Recherche zeigt eine klare Lücke: <strong>Dating-Neustart nach Trennung für Männer 40+, ohne App-Frust und ohne Pickup-Ton.</strong> Genau dort ist der Leidensdruck hoch, die Kaufkraft am größten und der DACH-Markt praktisch leer.</p>
+</header>
+
+<section>
+  <p class="kicker">Die Marktlage</p>
+  <h2>Warum jetzt ein guter Zeitpunkt ist</h2>
+  <p>Der Dating-App-Markt kippt gerade — und genau das öffnet die Tür für Bildungsangebote, die nicht App-Optimierung verkaufen, sondern echte Fähigkeiten und einen Neuanfang.</p>
+  <div class="statgrid">
+    <div class="stat"><div class="num">17,0 Mio.</div><div class="lbl">Alleinlebende in Deutschland (Destatis 2024) — Tendenz seit 20 Jahren steigend</div></div>
+    <div class="stat"><div class="num">78 %</div><div class="lbl">der Dating-App-Nutzer fühlen sich vom Swipen erschöpft (Forbes Health); ~3 Mio. Deutsche erfüllen Burnout-Kriterien (Aretz-Studie 2024)</div></div>
+    <div class="stat"><div class="num">−20 %</div><div class="lbl">Downloads der großen Dating-Apps seit 2020; Tinder verliert zahlende Nutzer, Bumble hat ~90 % Börsenwert verloren</div></div>
+    <div class="stat"><div class="num">4,3 Mrd. €</div><div class="lbl">geben deutsche Singles pro Jahr für die Partnersuche aus; jeder 10. über 1.000 €/Jahr (Parship-Studie, Größenordnung)</div></div>
+    <div class="stat"><div class="num">3.000–20.000 €</div><div class="lbl">zahlt die Zielgruppe 40+ heute klassischen Partnervermittlungen — Kaufkraft ist nachgewiesen</div></div>
+    <div class="stat"><div class="num">145 : 100</div><div class="lbl">Männer pro 100 Frauen auf den großen Apps — strukturelle Erfolglosigkeit vieler Männer, hoher Leidensdruck</div></div>
+  </div>
+</section>
+
+<section>
+  <p class="kicker">Der Wettbewerb</p>
+  <h2>Wo es eng ist — und wo es leer ist</h2>
+  <div class="tablewrap">
+    <table>
+      <tr><th>Segment</th><th>Lage</th><th>Befund</th></tr>
+      <tr>
+        <td>„Frauen ansprechen / verführen", Männer 20–35</td>
+        <td><span class="tag red">übersättigt</span></td>
+        <td>Dutzende austauschbare Produkte (Estefano d'Elano, Casanova Code, „Verführe mit Persönlichkeit" …), alle mit identischem 47–97-€-Funnel. Hier nicht antreten.</td>
+      </tr>
+      <tr>
+        <td>„Ex zurück" (beide Geschlechter)</td>
+        <td><span class="tag red">übersättigt</span></td>
+        <td>Dicht besetzt, hoher Affiliate-Druck, schlechter Ruf („Abzocke"-Vorwürfe in Foren). Reputationsrisiko.</td>
+      </tr>
+      <tr>
+        <td>Introvertierte</td>
+        <td><span class="tag amber">halb besetzt</span></td>
+        <td>Einzelne DACH-Anbieter, aber nichts auf dem Niveau der US-Vorbilder (Introverted Alpha). Mögliche Zweitnische.</td>
+      </tr>
+      <tr>
+        <td>Frauen 35+, berufstätig</td>
+        <td><span class="tag amber">Lücke</span></td>
+        <td>US-Markt hochprofessionell (Sami Wunder, Date Brazen), deutschsprachig kaum modern besetzt. Gute Alternative — aber schwerer authentisch zu besetzen, wenn die eigene Erfahrung die Männer-Perspektive ist.</td>
+      </tr>
+      <tr>
+        <td><strong>Männer 40+ nach Trennung, Dating ohne App-Frust</strong></td>
+        <td><span class="tag green">praktisch leer</span></td>
+        <td>Die großen Funnels zielen sprachlich und visuell auf U35. Zwischen 99-€-Selbstlernkursen und 4.500-€-Coachings (Sozialdynamik) klafft ein Mittelpreis-Loch von 150–500 €. Kein sichtbares deutschsprachiges Signature-Programm.</td>
+      </tr>
+    </table>
+  </div>
+  <p>International existiert die Blaupause bereits: In den USA gilt <em>„men re-entering dating after divorce"</em> als eine der tragfähigsten Coaching-Nischen überhaupt (Vorbilder: Logan Ury für Wissenschaftlichkeit, Dating by Blaine für Männer-Coaching ohne Pickup-Image, Introverted Alpha für radikale Nischen-Schärfe).</p>
+</section>
+
+<section>
+  <p class="kicker">Teil 1 · Das Fundament</p>
+  <h2>Die Gewinner-Idee</h2>
+  <div class="callout">
+    <p class="kicker">Arbeitstitel</p>
+    <p><strong>„Neustart 40+ — Wieder daten nach der Trennung. Ohne Apps-Frust, ohne Spielchen, ohne dich zu verbiegen."</strong></p>
+    <p>Ein 6-Wochen-Selbstlernkurs für Männer ab Ende 30, die nach einer langen Beziehung wieder anfangen — und denen die Tinder-Welt fremd oder zuwider ist.</p>
+  </div>
+  <h3>Die 3-Fragen-Methode, angewendet</h3>
+  <ul>
+    <li><strong>Worin bist du besser als 90 %?</strong> Eigene, gelebte Dating-Erfahrung — als Mann in der Lebensphase, in der die Zielgruppe steckt. Authentizität ist hier das Produkt: Die Zielgruppe misstraut 25-jährigen Pickup-Coaches zutiefst.</li>
+    <li><strong>Wofür wirst du um Rat gefragt?</strong> Genau das im Alltag testen und dokumentieren — jede Frage von Freunden/Kollegen zum Thema ist Validierung und künftiger Kursinhalt.</li>
+    <li><strong>Welches Problem hast du gelöst?</strong> Die Transformation: von „der Markt fühlt sich mit 45 leergefegt an" zu einem selbstbestimmten Dating-Leben mit echten Begegnungen.</li>
+  </ul>
+  <h3>Der Avatar (aus O-Tönen der Recherche)</h3>
+  <p>Mann, 42–55, nach 10–25 Jahren Beziehung getrennt oder geschieden. Sagt Sätze wie: <em>„Als ich das letzte Mal Single war, gab es noch kein Tinder"</em>, <em>„Ich muss Flirten komplett neu lernen"</em>, <em>„Apps sind Zeitverschwendung"</em>. Er will keine „Flirttricks", sondern Orientierung und Würde — die Recherche nennt als wirksame Tonalität für 40+: <strong>„Partnersuche auf Augenhöhe, ohne Spielchen."</strong> Er hat Geld (dieselbe Demografie zahlt Partnervermittlungen vierstellig), aber null Affinität zu TikTok-Pickup-Content.</p>
+  <h3>Validierung vor der Produktion</h3>
+  <ul>
+    <li>Landingpage mit Warteliste bauen, bevor der Kurs existiert — Ziel: 50–100 E-Mail-Eintragungen als Kaufsignal.</li>
+    <li>10–15 Gespräche mit Männern aus der Zielgruppe (Bekanntenkreis, Foren, Kommentarspalten): Welche der Top-Schmerzpunkte brennen wirklich? Deren Formulierungen wörtlich notieren — das wird die Verkaufsseite.</li>
+    <li>2–4 Wochen Kurz-Content zum Thema posten und messen, welche Hooks Resonanz erzeugen (Kommentare &gt; Likes).</li>
+  </ul>
+</section>
+
+<section>
+  <p class="kicker">Teil 2 · Die Content-Maschine</p>
+  <h2>Vom A zum B: das Curriculum</h2>
+  <p><strong>A:</strong> frisch getrennt, verunsichert, App-müde, „der Markt ist leergefegt". <strong>B:</strong> klares Selbstbild, regelmäßige echte Dates — überwiegend ohne Apps. Der Kurs ist die Brücke, in sechs Modulen:</p>
+  <div>
+    <div class="modul"><div class="mn">01</div><div><h4>Inventur &amp; Neustart</h4><p>Die Trennung einordnen, Selbstbild und Standards klären. Was willst du — Beziehung, Begleitung, erstmal Leben? (Slow/Intentional Dating als Rahmen — exakt der Markttrend.)</p></div></div>
+    <div class="modul"><div class="mn">02</div><div><h4>Auftreten mit 40+</h4><p>Stil, Körpersprache, Ausstrahlung, Fitness-Basics — die Hebel, die in diesem Alter mehr bewegen als jeder Spruch.</p></div></div>
+    <div class="modul"><div class="mn">03</div><div><h4>Begegnungen ohne Apps</h4><p>Das Herzstück und Differenzierungsmerkmal: soziale Orte und Routinen aufbauen (Kurse, Sport, Events, Freundeskreis reaktivieren), Frauen respektvoll ansprechen, ohne aufdringlich zu wirken.</p></div></div>
+    <div class="modul"><div class="mn">04</div><div><h4>Apps als Werkzeug, nicht als Lebensstil</h4><p>Pragmatisches Minimal-Setup: Profil, Fotos, erste Nachrichten — inkl. sinnvollem KI-Einsatz, ohne „optimized beige". 30 Minuten pro Woche statt Endlos-Swipen.</p></div></div>
+    <div class="modul"><div class="mn">05</div><div><h4>Das erste Date — und das zweite</h4><p>Gesprächsführung, Umgang mit Nervosität, Ghosting und Absagen souverän nehmen, Tempo und Verbindlichkeit klären.</p></div></div>
+    <div class="modul"><div class="mn">06</div><div><h4>Vom Dating zur Beziehung</h4><p>Patchwork, Kinder, Ex-Partner, Bindungsmuster — die 40+-Realitätsthemen, die kein U35-Kurs behandelt. (Deckt zugleich die zweite Marktlücke „Beziehungs-Skills für Männer" ab.)</p></div></div>
+  </div>
+  <p style="margin-top:18px">KI erstellt Modulstruktur, Lektionsentwürfe und Skripte — personalisiert wird mit eigenen Geschichten, Fehlern und Erlebnissen. Jedes Modul bekommt ein Arbeitsblatt und eine konkrete Wochen-Aufgabe („diese Woche: 3 Gespräche mit Fremden, egal worüber").</p>
+</section>
+
+<section>
+  <p class="kicker">Teil 3 · Die Produktion</p>
+  <h2>Schlank produzieren</h2>
+  <div class="cols2">
+    <div>
+      <h3>Format</h3>
+      <ul>
+        <li>6 Module à 4–6 Lektionen, Videos 5–12 Minuten: Screen-Präsentation + Talking Head reicht — <strong>gekauft wird die Transformation, nicht Hollywood.</strong></li>
+        <li>Pro Modul 1 PDF-Workbook, erstellt mit KI-Unterstützung.</li>
+        <li>Optional ab Version 2: monatlicher Live-Q&amp;A-Call als Upsell-Baustein.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Auslieferung &amp; Abrechnung</h3>
+      <ul>
+        <li><strong>Membado</strong> als Mitgliederbereich, <strong>Digistore24</strong> als Zahlungsabwickler — wie im Kurs vorgesehen.</li>
+        <li>Digistore24 tritt als Reseller auf: übernimmt Rechnungen, Umsatzsteuer (EU-weit), Widerruf und Chargebacks. Gebühr: 7,9 % + 1 € pro Verkauf, keine Grundgebühr.</li>
+        <li>Trotzdem Pflicht: eigene Website mit Impressum &amp; Datenschutz (inkl. Digistore24-Passus); die Verkaufsseite wird vor Freischaltung geprüft.</li>
+        <li>Auszahlung 4×/Monat; 10 % Sicherheitseinbehalt für 60 Tage einplanen (Liquidität!).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="kicker">Teil 4 · Das Verkaufen</p>
+  <h2>Funnel, Preise, Traffic</h2>
+  <div class="funnel">
+    <div class="fstep"><span class="price">0 €</span><div class="what"><b>Lead-Magnet:</b> „Der Neustart-Kompass — die 7 Fehler von Männern, die nach der Trennung wieder daten" (PDF/Mini-Video gegen E-Mail)<small>Alternative: Quiz „Wie fit bist du für den Neustart?"</small></div></div>
+    <div class="fstep"><span class="price">27 €</span><div class="what"><b>Tripwire</b> direkt auf der Danke-Seite: „Das 60-Minuten-Profil" oder „Erste-Nachrichten-Handbuch 40+"<small>Ziel: Lead → Käufer verwandeln; refinanziert Traffic. Order Bump im Checkout: +14 € Gesprächsleitfäden.</small></div></div>
+    <div class="fstep"><span class="price">249 €</span><div class="what"><b>Hauptkurs „Neustart 40+"</b> (6 Module, Selbstlernkurs)<small>Bewusst über dem 97-€-Einheitsbrei, mitten im leeren 150–500-€-Band. Ratenzahlung 3 × 89 €, 14 Tage Geld-zurück-Garantie. Preispunkt 249/297 testen.</small></div></div>
+    <div class="fstep"><span class="price">79 €</span><div class="what"><b>Upsell 1 (One-Click):</b> Profil- &amp; Foto-Review als Video-Feedback<small>Skalierbar, hoher wahrgenommener Wert.</small></div></div>
+    <div class="fstep"><span class="price">ab 500 €</span><div class="what"><b>Backend (später):</b> Gruppenprogramm mit Live-Calls oder 1:1-Begleitung<small>Erst aufbauen, wenn der Kurs läuft — die Zielgruppe zahlt nachweislich vierstellig für Begleitung.</small></div></div>
+  </div>
+
+  <h3>Traffic ohne Reichweite — priorisiert</h3>
+  <ul>
+    <li><strong>1 · Organischer Kurz-Content (YouTube Shorts, Instagram Reels, TikTok):</strong> tägliche konkrete Tipps in der Sprache der Zielgruppe; CTA in Bio → Lead-Magnet. Dating-Advice-Content wächst, deutschsprachig ist die 40+-Ecke fast leer. Passt zudem exakt zur „Sicherheit vs. Freiheit"-Story des bestehenden Kanals — ein authentischer Absender Mitte 40 ist hier der Wettbewerbsvorteil.</li>
+    <li><strong>2 · Digistore24-Affiliate-Marktplatz:</strong> der große Hebel ohne eigene Reichweite. 50 % Provision auf Tripwire und Hauptkurs, Affiliate-Support-Seite mit E-Mail-Vorlagen und Bannern; gezielt Newsletter-Betreiber und Blogs der Nische (Trennung, Männerthemen, 40+) anschreiben.</li>
+    <li><strong>3 · Podcast oder Podcast-Gastauftritte:</strong> Vertrauenskanal — deutschsprachige Dating-Podcasts für dieses Segment existieren praktisch nicht; „Dating nach der Trennung" hätte kaum Konkurrenz.</li>
+    <li><strong>4 · SEO + Pinterest (evergreen):</strong> Longtail wie „Dating nach Scheidung mit 45" ist wenig umkämpft und kaufnah.</li>
+    <li><strong>E-Mail ist der Umsatzträger:</strong> alle Kanäle münden im Lead-Magneten; verkauft wird über eine automatisierte Sequenz plus wöchentlichen Newsletter.</li>
+  </ul>
+
+  <div class="callout">
+    <p class="kicker">⚠ Werbe-Einschränkung</p>
+    <p>Dating ist bei <strong>Meta</strong> eine eingeschränkte Kategorie (Personal-Attributes-Regel: „Bist du single?" wird abgelehnt), und <strong>Google</strong> verlangt seit 2025 eine Zertifizierung für „Dating &amp; Companionship" — Remarketing auf Trennungs-Zielgruppen ist zusätzlich beschränkt. Konsequenz: <strong>organisch starten</strong>, Paid Ads erst später auf einen bewährten Funnel und mit nutzenorientierter Copy („Kommunikation", „Neuanfang" statt Beziehungsstatus-Ansprache).</p>
+  </div>
+
+  <h3>Die 2-Menschen-pro-Tag-Rechnung</h3>
+  <div class="tablewrap">
+    <table>
+      <tr><th>Szenario</th><th>Verkäufe Hauptkurs</th><th>Umsatz/Monat*</th><th>Anmerkung</th></tr>
+      <tr><td>Anlauf (Monat 1–3)</td><td class="num">10 / Monat</td><td class="num">~2.500 €</td><td>überwiegend eigene Liste + erste Shorts</td></tr>
+      <tr><td>Ziel des Kursmodells</td><td class="num">2 / Tag = 60 / Monat</td><td class="num">~14.900 €</td><td>plus Tripwire- und Upsell-Umsatz obendrauf</td></tr>
+      <tr><td>Mit Affiliates (50 %)</td><td class="num">+30 / Monat</td><td class="num">+~3.700 € netto</td><td>halbe Marge, aber null eigener Traffic-Aufwand</td></tr>
+    </table>
+  </div>
+  <p style="font-size:13.5px;color:var(--ink-soft)">*nach Digistore24-Gebühr (7,9 % + 1 €), vor Steuern und vor Affiliate-Provisionen; Hauptkurs 249 €.</p>
+</section>
+
+<section>
+  <p class="kicker">Seriosität als Strategie</p>
+  <h2>Risiken — und warum sie ein Vorteil sind</h2>
+  <ul>
+    <li><strong>Rechtlicher Druck auf die Branche wächst:</strong> Verbraucherzentralen warnen vor Online-Coaching-Verträgen, FernUSG-Urteile und Widerrufswellen treffen die Countdown-Rabatt-Anbieter. Ein transparent bepreister Selbstlernkurs mit echter Garantie ist davon kaum betroffen — und hebt sich genau dadurch ab.</li>
+    <li><strong>Kein Pickup, keine Heilsversprechen:</strong> keine „Erfolgsgarantie beim anderen Geschlecht", keine Vorher/Nachher-Inszenierung. Das schützt rechtlich, entspricht den Ad-Policies und ist exakt die Tonalität, die das 40+-Segment kauft.</li>
+    <li><strong>Refund-Quote im Blick behalten:</strong> Affiliates sehen die Stornoquote im Digistore24-Marktplatz — Qualität des Kurses ist damit direkt ein Vertriebsargument.</li>
+    <li><strong>Fokus-Risiko:</strong> Die Nische ist eng — das ist gewollt. Erst wenn „Männer 40+" läuft, über Zweitprodukte (Introvertierte, Frauen 40+, Beziehungsphase) nachdenken.</li>
+  </ul>
+</section>
+
+<section>
+  <p class="kicker">Fahrplan</p>
+  <h2>Die ersten 90 Tage</h2>
+  <div class="tablewrap">
+    <table>
+      <tr><th>Phase</th><th>Wochen</th><th>Ergebnis</th></tr>
+      <tr><td>Validieren</td><td class="num">1–4</td><td>Landingpage + Warteliste, 10–15 Zielgruppen-Gespräche, tägliche Shorts als Hook-Test. Go/No-Go bei ≥50 Eintragungen.</td></tr>
+      <tr><td>Produzieren</td><td class="num">5–9</td><td>Curriculum mit KI ausarbeiten, Module 1–6 aufnehmen, Workbooks erstellen, Membado + Digistore24 einrichten, Salespage schreiben (O-Töne aus den Gesprächen!).</td></tr>
+      <tr><td>Launchen</td><td class="num">10–12</td><td>Launch an die Warteliste (Frühbucher 199 € statt 249 €), danach Evergreen-Funnel scharf schalten, Affiliate-Seite live, erste Partner anschreiben.</td></tr>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <p>Basis: 4 parallele Recherchen (Wettbewerb DACH/Digistore24 · Zielgruppen &amp; Schmerzpunkte · Trends &amp; Nischen · Pricing &amp; Funnel), August 2026. Zentrale Quellen: Aretz Dating-Burnout-Studie 2024, Destatis Mikrozensus 2024, Forbes Health Dating-Fatigue-Umfrage, ElitePartner-/Bumble-/Tinder-Trendstudien 2025/26, Digistore24-Hilfecenter, Meta- &amp; Google-Ads-Policies, Kurs-Review-Portale (kurserfahrung.de, kurs-welt.de) sowie US-Vorbilder Logan Ury, Dating by Blaine, Introverted Alpha. Vollständige Linklisten in den Recherche-Protokollen der Session.</p>
+</footer>
+
+</div>
