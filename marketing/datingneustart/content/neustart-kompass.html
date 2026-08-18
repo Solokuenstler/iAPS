@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: "Fraunces"; font-weight: 600; src: url("fonts/Fraunces-SemiBold.ttf"); }
+  @font-face { font-family: "Fraunces"; font-weight: 700; src: url("fonts/Fraunces-Bold.ttf"); }
+  @font-face { font-family: "Public Sans"; font-weight: 400; src: url("fonts/PublicSans-Regular.ttf"); }
+  @font-face { font-family: "Public Sans"; font-weight: 400; font-style: italic; src: url("fonts/PublicSans-Italic-Regular.ttf"); }
+  @font-face { font-family: "Public Sans"; font-weight: 600; src: url("fonts/PublicSans-SemiBold.ttf"); }
+  @font-face { font-family: "Public Sans"; font-weight: 700; src: url("fonts/PublicSans-Bold.ttf"); }
+
+  @page {
+    size: A4;
+    margin: 22mm 20mm 20mm;
+    @bottom-left { content: "Der Neustart-Kompass"; font-family: "Public Sans"; font-size: 8pt; color: #9A8A91; letter-spacing: 0.08em; text-transform: uppercase; }
+    @bottom-right { content: counter(page); font-family: "Public Sans"; font-size: 9pt; color: #9A8A91; }
+  }
+  @page cover { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Public Sans", sans-serif; font-size: 10.5pt; line-height: 1.62; color: #2A2226; }
+
+  .cover {
+    page: cover;
+    width: 210mm; height: 297mm;
+    background: #2A2226;
+    color: #FBF8F6;
+    padding: 30mm 24mm;
+    page-break-after: always;
+    position: relative;
+  }
+  .cover .rule { width: 40mm; height: 2.5mm; background: #C4577C; margin-bottom: 14mm; }
+  .cover .eyebrow { font-size: 10pt; letter-spacing: 0.22em; text-transform: uppercase; color: #C4577C; font-weight: 600; margin-bottom: 8mm; }
+  .cover h1 { font-family: "Fraunces", serif; font-weight: 700; font-size: 40pt; line-height: 1.06; margin-bottom: 10mm; }
+  .cover .sub { font-size: 14pt; line-height: 1.5; color: #D8CCD1; max-width: 140mm; }
+  .cover .bottom { position: absolute; bottom: 26mm; left: 24mm; right: 24mm; border-top: 0.4mm solid #55474E; padding-top: 6mm; font-size: 9.5pt; color: #9A8A91; }
+
+  h2.chapter {
+    font-family: "Fraunces", serif; font-weight: 700; font-size: 22pt; line-height: 1.15;
+    margin: 0 0 5mm;
+  }
+  .fnum {
+    font-family: "Fraunces", serif; font-weight: 700; font-size: 15pt; color: #93264A;
+    display: block; margin-bottom: 2mm;
+  }
+  .kick { font-size: 8.5pt; letter-spacing: 0.18em; text-transform: uppercase; color: #93264A; font-weight: 700; margin-bottom: 4mm; }
+  p { margin: 0 0 4mm; }
+  .fehler { page-break-before: always; }
+  .fehler p.lead { font-size: 11.5pt; }
+  em { font-style: italic; }
+  strong { font-weight: 700; }
+
+  .oton {
+    border-left: 1mm solid #C4577C; padding: 2mm 0 2mm 5mm; margin: 5mm 0;
+    font-style: italic; color: #6B5D64;
+  }
+  .box {
+    background: #F3EAE6; border-radius: 2mm; padding: 5mm 6mm; margin: 5mm 0;
+  }
+  .box .bt { font-size: 8.5pt; letter-spacing: 0.16em; text-transform: uppercase; color: #93264A; font-weight: 700; margin-bottom: 2mm; }
+  .box p:last-child { margin-bottom: 0; }
+  .action {
+    background: #2A2226; color: #FBF8F6; border-radius: 2mm; padding: 5mm 6mm; margin: 5mm 0 0;
+  }
+  .action .bt { font-size: 8.5pt; letter-spacing: 0.16em; text-transform: uppercase; color: #E08AAB; font-weight: 700; margin-bottom: 2mm; }
+  .action p { margin: 0; }
+
+  ul { margin: 0 0 4mm 5mm; }
+  li { margin-bottom: 1.5mm; }
+
+  .check { page-break-before: always; }
+  .check-item { display: flex; gap: 4mm; margin-bottom: 3.5mm; align-items: flex-start; }
+  .cb { width: 4.5mm; height: 4.5mm; border: 0.5mm solid #93264A; border-radius: 1mm; flex-shrink: 0; margin-top: 1mm; }
+
+  .cta { page-break-before: always; }
+  .cta-box { background: #93264A; color: #FBF8F6; border-radius: 3mm; padding: 8mm 9mm; margin-top: 6mm; }
+  .cta-box h3 { font-family: "Fraunces", serif; font-weight: 700; font-size: 16pt; margin-bottom: 3mm; }
+  .cta-box p { color: #F3D2DE; }
+  .cta-box .link { font-weight: 700; color: #FBF8F6; font-size: 12pt; }
+  .fine { font-size: 8.5pt; color: #9A8A91; margin-top: 8mm; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="rule"></div>
+  <div class="eyebrow">Der Neustart-Kompass</div>
+  <h1>Die 7 Fehler, die Männer nach der Trennung beim Dating machen</h1>
+  <p class="sub">Und was du stattdessen tust. Ein ehrlicher Leitfaden für den Neuanfang ab 40, geschrieben von einem, der selbst noch einmal von vorn angefangen hat.</p>
+  <div class="bottom">Neustart 40+ · Für Männer, die nach einer langen Beziehung wieder anfangen</div>
+</div>
+
+<div>
+  <p class="kick">Bevor du loslegst</p>
+  <h2 class="chapter">„Als ich das letzte Mal Single war, gab es noch kein Tinder."</h2>
+  <p class="lead">Wenn dir dieser Satz bekannt vorkommt, dann ist dieser Leitfaden für dich. Du warst zehn, fünfzehn, vielleicht fünfundzwanzig Jahre in einer Beziehung. Jetzt bist du wieder allein, und die Dating-Welt da draußen hat mit der von damals nichts mehr zu tun.</p>
+  <p>Zuerst die gute Nachricht. Du bist nicht das Problem. In Deutschland leben 17 Millionen Menschen allein. Die Apps, die angeblich die Lösung sind, erschöpfen inzwischen die meisten ihrer Nutzer. Eine deutsche Studie kommt auf rund drei Millionen Menschen mit echtem Dating-Burnout. Dazu kommen auf den großen Apps etwa 145 Männer auf 100 Frauen. Wenn sich das Ganze für dich wie ein Spiel mit gezinkten Karten anfühlt, dann liegt das schlicht daran, dass es eins ist.</p>
+  <p>Und jetzt die noch bessere Nachricht. Mit über 40 hast du Trümpfe in der Hand, die du mit 25 nicht hattest. Lebenserfahrung. Klarheit. Substanz. Meist auch finanzielle Ruhe. Die meisten Männer spielen diese Trümpfe nur nie aus. Stattdessen machen fast alle dieselben sieben Fehler. Ich habe einige davon selbst gemacht, manche mehr als einmal.</p>
+  <p>Auf den nächsten Seiten zeige ich dir alle sieben. Zu jedem bekommst du einen konkreten ersten Schritt, den du noch heute gehen kannst.</p>
+  <p>Dein Angelo</p>
+</div>
+
+<div class="fehler">
+  <span class="fnum">Fehler 1</span>
+  <h2 class="chapter">Du startest, bevor du angekommen bist</h2>
+  <p class="lead">Der häufigste Fehler passiert schon vor dem ersten Date. Viele Männer stürzen sich wenige Wochen nach der Trennung ins Dating. Als Betäubung, als Beweis, manchmal als Rache. Frauen spüren das in Minuten.</p>
+  <div class="oton">„Ich dachte, eine Neue lenkt mich ab. Am Ende habe ich beim zweiten Date über meine Ex geredet."</div>
+  <p>Eine lange Beziehung hinterlässt Spuren. Wut, Trauer, ein angeknackstes Selbstbild. Wer damit ungeklärt losdatet, sucht keine Partnerin, sondern ein Pflaster. Und zieht genau die Begegnungen an, die ihn noch weiter verunsichern.</p>
+  <div class="box">
+    <div class="bt">Stattdessen</div>
+    <p>Mach zuerst Inventur. Drei Fragen, schriftlich beantwortet. Was habe ich aus der Beziehung gelernt? Was will ich nie wieder? Und was will ich jetzt eigentlich, eine feste Beziehung, Begleitung oder erstmal ein eigenes Leben? Es gibt keine falsche Antwort. Nur eine unehrliche.</p>
+  </div>
+  <div class="action">
+    <div class="bt">Mach das heute</div>
+    <p>Nimm dir heute Abend 20 Minuten und ein Blatt Papier. Beantworte die drei Fragen handschriftlich, ohne Handy daneben. Was dabei rauskommt, ist dein Kompass für alles Weitere.</p>
+  </div>
+</div>
+
+<div class="fehler">
+  <span class="fnum">Fehler 2</span>
+  <h2 class="chapter">Du machst die Apps zu deinem Hauptplan</h2>
+  <p class="lead">Tinder, Bumble, Parship. Und dann jeden Abend swipen, hoffen und gefrustet einschlafen. Für Männer über 40 ist das der direkteste Weg in die Resignation.</p>
+  <div class="oton">„Auf 100 Likes kommt ein Match. Und das Gespräch schläft nach zwei Tagen ein."</div>
+  <p>Das liegt nicht an deinen Fotos. Das System ist für dich einfach ungünstig gebaut. Deutlich mehr Männer als Frauen, Aufmerksamkeit im Sekundentakt und Algorithmen, die davon leben, dass du süchtig bleibst. Nicht davon, dass du fündig wirst. Deine eigentlichen Stärken, deine Präsenz, dein Humor, deine Stimme, passen in kein Profilbild.</p>
+  <div class="box">
+    <div class="bt">Stattdessen</div>
+    <p>Dreh das Verhältnis um. 80 Prozent deiner Energie gehören ins echte Leben, dazu kommen wir bei Fehler 6. Die restlichen 20 Prozent dürfen in die Apps, aber mit festen Regeln. Bei mir waren das zwei halbe Stunden pro Woche, danach war Schluss. Kein Swipen auf dem Sofa und keins im Bett.</p>
+  </div>
+  <div class="action">
+    <div class="bt">Mach das heute</div>
+    <p>Stell dir zwei feste App-Termine in den Kalender, zum Beispiel Dienstag und Donnerstag von 19 Uhr bis halb acht. Und dann nimm die Apps vom Startbildschirm. Nicht vom Handy, nur aus dem Blickfeld.</p>
+  </div>
+</div>
+
+<div class="fehler">
+  <span class="fnum">Fehler 3</span>
+  <h2 class="chapter">Du datest wie mit 25 oder wie ein Ratgeber von 2010</h2>
+  <p class="lead">Coole Sprüche, drei Tage mit der Antwort warten, sich jünger und lässiger geben als man ist. Diese Spielchen haben schon mit 25 selten funktioniert. Mit 45 wirken sie unfreiwillig komisch.</p>
+  <div class="oton">„Ich habe versucht, locker zu wirken. Sie hat später gesagt, ich sei der Einzige gewesen, der nicht er selbst war."</div>
+  <p>Frauen in deinem Alter haben selbst eine Geschichte und ein sehr feines Radar für Verstellung. Und sie haben schlicht keine Lust mehr auf Taktik. Die großen Plattformen fragen ihre Nutzerinnen jedes Jahr, was sie sich wünschen. Ganz oben steht immer dasselbe, nämlich Ehrlichkeit und klare Kommunikation. Dein Alter ist dabei kein Makel, den du kaschieren musst. Es ist der Filter, der dir die Spielchen erspart.</p>
+  <div class="box">
+    <div class="bt">Stattdessen</div>
+    <p>Sag, was ist. Ein Satz wie „Ich fand den Abend richtig gut und würde dich gern wiedersehen" schlägt jede Taktik. Antworte, wenn du Zeit hast, nicht nach Formel. Und steh zu deinem Leben, zu deinem Alter, deiner Vergangenheit, deinem Alltag. Souverän ist nicht, wer keine Schwächen hat. Souverän ist, wer sie nicht versteckt.</p>
+  </div>
+  <div class="action">
+    <div class="bt">Mach das heute</div>
+    <p>Streich einen einzigen Satz aus deinem Repertoire. Den, den du nur sagst, weil du glaubst, dass man ihn sagt. Ersetz ihn durch das, was du wirklich denkst.</p>
+  </div>
+</div>
+
+<div class="fehler">
+  <span class="fnum">Fehler 4</span>
+  <h2 class="chapter">Du behandelst deine Geschichte wie ein Geständnis</h2>
+  <p class="lead">Trennung, Scheidung, Kinder, die Ex. Viele Männer drucksen um diese Themen herum, als wären es Vorstrafen. Andere kippen beim ersten Date die komplette Trennungsakte auf den Tisch. Beides schreckt ab.</p>
+  <div class="oton">„Ich wusste nie, wann ich sagen soll, dass ich zwei Kinder habe. Also habe ich es zu spät gesagt. Und genau das war dann das Problem."</div>
+  <p>Mit Mitte 40 ist deine Geschichte keine Ausnahme, sondern die Regel. Ein großer Teil der Frauen, die du triffst, hat selbst eine Trennung hinter sich und oft auch Kinder. Entscheidend ist nicht die Tatsache, sondern wie du davon erzählst. Als Opfer, als Ankläger oder als jemand, der etwas durchgestanden hat und daraus klüger geworden ist.</p>
+  <div class="box">
+    <div class="bt">Stattdessen</div>
+    <p>Leg dir deine Version in drei Sätzen zurecht. Erst der Fakt, etwa „Ich war 16 Jahre verheiratet, wir haben zwei Kinder". Dann die Einordnung, etwa „Die Trennung war hart, aber sie war richtig". Und zum Schluss der Blick nach vorn, etwa „Heute bin ich froh, wo ich stehe". Früh erzählen, ehrlich bleiben, kein Drama. Und dann zurück ins Gespräch über das Hier und Jetzt.</p>
+  </div>
+  <div class="action">
+    <div class="bt">Mach das heute</div>
+    <p>Schreib deine drei Sätze auf und sprich sie einmal laut aus. Wenn sie bitter klingen, sind sie noch nicht fertig. Umformulieren, bis sie nach vorn zeigen.</p>
+  </div>
+</div>
+
+<div class="fehler">
+  <span class="fnum">Fehler 5</span>
+  <h2 class="chapter">Du nimmst jede Absage persönlich</h2>
+  <p class="lead">Ein Match antwortet nicht mehr, ein Date meldet sich nie wieder. Und du fragst dich tagelang, was du falsch gemacht hast. Diese Rechnung geht nie auf, weil sie auf einer falschen Annahme beruht. Nämlich dass jede Absage etwas über dich aussagt.</p>
+  <div class="oton">„Erst super Gespräch, dann von heute auf morgen Funkstille. Ich dachte wochenlang, es liegt an mir."</div>
+  <p>Die Zahlen erzählen etwas anderes. Mehr als jeder vierte Single gibt offen zu, schon einmal jemanden geghostet zu haben. Aus Überforderung, aus Konfliktscheu, oder weil parallel drei andere Gespräche laufen. Ghosting sagt etwas über den anderen, nicht über dich. Wer für jede Funkstille eine Erklärung sucht, verbrennt genau die Energie, die er für die nächste echte Begegnung braucht.</p>
+  <div class="box">
+    <div class="bt">Stattdessen</div>
+    <p>Gib jeder Begegnung genau eine Nachfrage. Kommt nichts zurück, freundlich abhaken. Nicht nachjagen, nicht analysieren. Ich habe mir dafür einen Merksatz zugelegt. <em>Eine Absage ist eine Information über die Passung, nicht über meinen Wert.</em> Und derselbe Anstand gilt umgekehrt. Du sagst ab, statt einfach zu verschwinden.</p>
+  </div>
+  <div class="action">
+    <div class="bt">Mach das heute</div>
+    <p>Falls dich gerade eine Funkstille beschäftigt, schick die eine Nachfrage. Oder schließ das Kapitel jetzt bewusst ab. Ein Satz an dich selbst reicht. Passte nicht, weiter.</p>
+  </div>
+</div>
+
+<div class="fehler">
+  <span class="fnum">Fehler 6</span>
+  <h2 class="chapter">Du wartest auf Zufälle, statt Orte zu schaffen</h2>
+  <p class="lead">Man lernt ja niemanden mehr kennen, heißt es oft. Das stimmt sogar, solange dein Alltag aus Büro, Supermarkt und Sofa besteht. Begegnungen passieren mit 40 nicht mehr von allein wie früher im Studium. Sie brauchen Orte. Und die kannst du dir bauen.</p>
+  <div class="oton">„Mit 45 fühlt sich der Markt leergefegt an. Dabei war ich nur nie dort, wo die interessanten Frauen sind."</div>
+  <p>Genau hier liegt deine größte Chance, denn die Entwicklung spielt dir in die Karten. Immer mehr Menschen sind app-müde und suchen echte Begegnungen. Sportgruppen, Kurse, Wanderungen und Events wachsen überall. Wer dort regelmäßig auftaucht, lernt Menschen kennen. Nicht als Jagdrevier, sondern als Leben, in dem Begegnungen wieder möglich sind. Der schöne Nebeneffekt dabei. Ein Mann mit einem vollen eigenen Leben ist genau das, was diese Frauen suchen.</p>
+  <div class="box">
+    <div class="bt">Stattdessen</div>
+    <p>Bau dir zwei bis drei feste soziale Routinen auf. Eine körperliche, etwa einen Sportverein, eine Laufgruppe oder einen Tanzkurs. Eine mit Gesprächscharakter, etwa einen Kochkurs, ein Ehrenamt oder einen Stammtisch. Und eine offene, etwa Konzerte, Events oder Wanderungen. Wichtig ist nur eins. Hingehen zählt, auch wenn dort heute niemand ist, der dich interessiert. Du baust ein Leben, kein Lotterielos.</p>
+  </div>
+  <div class="action">
+    <div class="bt">Mach das heute</div>
+    <p>Melde dich für eine einzige wiederkehrende Aktivität an, die dich auch ohne Hintergedanken reizt. Termin in den Kalender, und zwar bevor du diese Seite umblätterst.</p>
+  </div>
+</div>
+
+<div class="fehler">
+  <span class="fnum">Fehler 7</span>
+  <h2 class="chapter">Du führst Dates wie Bewerbungsgespräche</h2>
+  <p class="lead">Lebenslauf abfragen, eigene Erfolge aufzählen, nervös jede Pause füllen. Viele erste Dates ab 40 klingen wie Vorstellungsrunden. Höflich, korrekt und ohne jeden Funken.</p>
+  <div class="oton">„Wir haben zwei Stunden Daten ausgetauscht. Beruf, Wohnort, Hobbys. Es war nett. Es war nichts."</div>
+  <p>Verbindung entsteht nicht durch Information, sondern durch Resonanz. Gemeinsames Lachen, ein Thema, bei dem beide die Zeit vergessen, ein Moment echter Offenheit. Dafür braucht es keine Gesprächstricks. Nur bessere Fragen und den Mut, selbst etwas Echtes zu erzählen statt der polierten Version.</p>
+  <div class="box">
+    <div class="bt">Stattdessen</div>
+    <p>Tausch die Standardfragen gegen offene. Statt der Frage nach dem Beruf lieber „Was würdest du tun, wenn Geld keine Rolle spielte?" Statt der Frage nach Hobbys lieber „Was hast du zuletzt zum ersten Mal gemacht?" Und such dir Orte mit Bewegung aus, einen Spaziergang, einen Markt. Zwei Stunden frontal am Tisch fühlen sich schnell wie ein Verhör an.</p>
+  </div>
+  <div class="action">
+    <div class="bt">Mach das heute</div>
+    <p>Leg dir drei offene Lieblingsfragen zurecht und teste eine davon im nächsten Alltagsgespräch, beim Kollegen oder beim Nachbarn. Du wirst den Unterschied sofort merken.</p>
+  </div>
+</div>
+
+<div class="check">
+  <p class="kick">Selbst-Check</p>
+  <h2 class="chapter">Wo stehst du?</h2>
+  <p>Hak ehrlich ab, was auf dich zutrifft. Jedes offene Kästchen ist keine Schwäche. Es ist deine Aufgabenliste für den Neustart.</p>
+  <div style="margin-top:6mm">
+    <div class="check-item"><div class="cb"></div><p>Ich habe schriftlich geklärt, was ich aus meiner letzten Beziehung mitnehme und was ich jetzt wirklich will.</p></div>
+    <div class="check-item"><div class="cb"></div><p>Apps sind bei mir ein Werkzeug mit festen Zeiten, keine Abendbeschäftigung.</p></div>
+    <div class="check-item"><div class="cb"></div><p>Ich verstelle mich nicht mehr. Keine Taktik, keine Wartespielchen, keine polierte Fassade.</p></div>
+    <div class="check-item"><div class="cb"></div><p>Meine drei Sätze zu Trennung und Kindern stehen, ehrlich und nach vorn gerichtet.</p></div>
+    <div class="check-item"><div class="cb"></div><p>Absagen und Funkstille hake ich nach einer Nachfrage ab, ohne mich wochenlang zu zergrübeln.</p></div>
+    <div class="check-item"><div class="cb"></div><p>Ich habe mindestens zwei feste soziale Routinen außerhalb von Arbeit und Wohnung.</p></div>
+    <div class="check-item"><div class="cb"></div><p>Ich habe offene Fragen im Repertoire und wähle Date-Orte, an denen Gespräche leicht fallen.</p></div>
+  </div>
+  <p style="margin-top:6mm">Bei null bis zwei Haken fängst du sauber von vorn an, ohne alte Muster mitzuschleppen. Das ist ein besserer Startpunkt, als es sich anfühlt. Bei drei bis fünf Haken steht dein Fundament, jetzt fehlt noch das System. Und bei sechs oder sieben bist du weiter als die meisten. Dann geht es bei dir um Feinschliff und Konstanz.</p>
+</div>
+
+<div class="cta">
+  <p class="kick">Wie es weitergeht</p>
+  <h2 class="chapter">Vom Kompass zum Weg</h2>
+  <p>Diese sieben Fehler zu kennen ist der Anfang. Sie abzustellen ist der eigentliche Weg. Genau dafür baue ich gerade <strong>Neustart 40+</strong>, sechs Module mit einem 30-Tage-Umsetzungsplan für Männer, die nach einer langen Beziehung wieder anfangen. Du bestimmst dein Tempo selbst.</p>
+  <ul>
+    <li>Die Module eins und zwei legen das Fundament. Inventur, Selbstbild und Auftreten, bevor es nach draußen geht.</li>
+    <li>Die Module drei und vier bringen dich in echte Begegnungen. Nebenbei richten wir dein App-Setup ein, das mit 30 Minuten pro Woche auskommt.</li>
+    <li>Die Module fünf und sechs drehen sich um Dates, ums Tempo und um die Frage, wie aus Dating mehr wird, wenn du das willst.</li>
+  </ul>
+  <div class="cta-box">
+    <h3>Trag dich auf die Warteliste ein</h3>
+    <p>Wer auf der Liste steht, erfährt als Erster vom Start und bekommt den Frühbucher-Preis, der danach nicht wiederkommt.</p>
+    <p class="link">→ solokuenstler.com/neustart</p>
+  </div>
+  <p class="fine">© Neustart 40+ · Dieser Leitfaden ersetzt keine psychologische Beratung. Wenn dich die Trennung länger runterzieht, ist professionelle Unterstützung kein Makel, sondern ein kluger Schritt. Du darfst dieses PDF gern weitergeben, unverändert und kostenlos.</p>
+</div>
+
+</body>
+</html>

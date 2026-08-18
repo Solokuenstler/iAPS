@@ -1,0 +1,162 @@
+<title>Neustart-Mailsequenz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+  :root {
+    --paper: #FBF8F6; --card: #FFFFFF; --ink: #2A2226; --ink-soft: #6B5D64;
+    --line: #E7DDDF; --wine: #93264A; --rose: #C4577C; --sand: #F3EAE6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #1D171A; --card: #261F23; --ink: #F0E7EA; --ink-soft: #B3A3AA;
+      --line: #3D3237; --wine: #E06A92; --rose: #C4577C; --sand: #2E2529;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #1D171A; --card: #261F23; --ink: #F0E7EA; --ink-soft: #B3A3AA;
+    --line: #3D3237; --wine: #E06A92; --rose: #C4577C; --sand: #2E2529;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    background: var(--paper); color: var(--ink);
+    font-family: "Public Sans", "Segoe UI", system-ui, sans-serif;
+    font-size: 16px; line-height: 1.65; padding: 0 20px 70px;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  header { padding: 56px 0 32px; border-bottom: 3px solid var(--wine); margin-bottom: 8px; }
+  .eyebrow {
+    font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--wine); font-weight: 700; margin-bottom: 12px;
+  }
+  h1 { font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: clamp(30px, 5vw, 44px); line-height: 1.1; margin-bottom: 14px; text-wrap: balance; }
+  .lede { color: var(--ink-soft); max-width: 62ch; }
+  .mail {
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    margin: 26px 0; overflow: hidden;
+  }
+  .mailhead {
+    background: var(--sand); padding: 16px 24px; border-bottom: 1px solid var(--line);
+    display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap;
+  }
+  .mailhead .mn { font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: 18px; color: var(--wine); }
+  .mailhead .when { font-size: 12.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); font-weight: 600; }
+  .meta { padding: 16px 24px 0; }
+  .meta div { margin-bottom: 4px; font-size: 14.5px; }
+  .meta .lbl { display: inline-block; min-width: 86px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--wine); font-weight: 700; }
+  .body { padding: 14px 24px 22px; }
+  .body p { margin: 10px 0; max-width: 66ch; }
+  .body .ph {
+    background: color-mix(in srgb, var(--wine) 10%, transparent);
+    color: var(--wine); border-radius: 5px; padding: 1px 7px; font-size: 14px; font-weight: 600;
+    display: inline-block;
+  }
+  .body .ps { color: var(--ink-soft); font-size: 15px; border-top: 1px dashed var(--line); padding-top: 10px; margin-top: 16px; }
+  h2 { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 24px; margin: 40px 0 10px; }
+  ul { max-width: 66ch; padding-left: 22px; }
+  li { margin: 7px 0; }
+</style>
+
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Neustart 40+ · Willkommens-Sequenz</p>
+  <h1>Fünf Mails, die aus Eintragungen Vertrauen machen</h1>
+  <p class="lede">Startet nach der Double-Opt-in-Bestätigung und läuft über zehn Tage, danach geht es in den wöchentlichen Newsletter über. Platzhalter stehen in eckigen Klammern. Der Ton ist derselbe wie im Kompass und auf der Landingpage, persönlich und ohne Verkaufsdruck.</p>
+</header>
+
+<div class="mail">
+  <div class="mailhead"><span class="mn">Mail 1</span><span class="when">Sofort nach Anmeldung</span></div>
+  <div class="meta">
+    <div><span class="lbl">Betreff</span> Dein Neustart-Kompass ist da</div>
+    <div><span class="lbl">Preheader</span> Und eine kurze Frage an dich</div>
+  </div>
+  <div class="body">
+    <p>Hi <span class="ph">[Vorname]</span>,</p>
+    <p>schön, dass du da bist. Hier ist dein Neustart-Kompass mit den 7 Fehlern, die Männer nach der Trennung beim Dating machen.</p>
+    <p><span class="ph">[BUTTON „Kompass herunterladen" → Link zum PDF]</span></p>
+    <p>Ein Tipp aus Erfahrung. Lies ihn nicht nur, sondern mach die Aufgabe bei Fehler 1 noch heute. 20 Minuten, ein Blatt Papier. Klingt banal und verändert mehr als jede App.</p>
+    <p>Und weil ich dieses Programm für echte Männer baue und nicht für eine anonyme Liste, habe ich eine Frage an dich. Was ist gerade dein größtes Hindernis beim Neustart? Drück einfach auf Antworten und schreib mir einen Satz. Ich lese jede Mail selbst.</p>
+    <p>Bis bald<br>Angelo</p>
+    <p class="ps">PS. In den nächsten Tagen bekommst du noch ein paar Mails von mir, in denen ich dir die wichtigsten Hebel aus dem Kompass genauer zeige. Danach schreibe ich einmal pro Woche. Abmelden geht jederzeit unten mit einem Klick.</p>
+  </div>
+</div>
+
+<div class="mail">
+  <div class="mailhead"><span class="mn">Mail 2</span><span class="when">Tag 2</span></div>
+  <div class="meta">
+    <div><span class="lbl">Betreff</span> Warum ich beim zweiten Date über meine Ex geredet habe</div>
+    <div><span class="lbl">Preheader</span> Der Fehler, den fast jeder macht</div>
+  </div>
+  <div class="body">
+    <p>Hi <span class="ph">[Vorname]</span>,</p>
+    <p>ich erzähle dir kurz, wie mein eigener Neustart angefangen hat. Nämlich falsch.</p>
+    <p>Ein paar Wochen nach der Trennung dachte ich, eine neue Frau würde mich schon ablenken. Also Profil gebaut, Dates ausgemacht, Vollgas. Beim zweiten Date habe ich eine Stunde über meine Ex geredet. Die Frau war höflich genug, den Wein auszutrinken. Gemeldet hat sie sich nie wieder, und ehrlich gesagt hätte ich das an ihrer Stelle auch nicht getan.</p>
+    <p>Der Punkt ist nicht, dass man nach einer Trennung warten muss, bis alles verheilt ist. Der Punkt ist, dass man vorher wissen sollte, was man eigentlich sucht. Betäubung, Bestätigung oder wirklich einen Menschen.</p>
+    <p>Genau dafür ist die Aufgabe bei Fehler 1 im Kompass da. Drei Fragen, schriftlich, 20 Minuten. Wenn du sie noch nicht gemacht hast, mach sie heute Abend. Das ist die eine Sache aus dem ganzen PDF, die du nicht überspringen solltest.</p>
+    <p>Bis bald<br>Angelo</p>
+    <p class="ps">PS. Falls du magst, schreib mir, was bei den drei Fragen rausgekommen ist. Kein Roman nötig, ein Satz reicht.</p>
+  </div>
+</div>
+
+<div class="mail">
+  <div class="mailhead"><span class="mn">Mail 3</span><span class="when">Tag 4</span></div>
+  <div class="meta">
+    <div><span class="lbl">Betreff</span> Die Sache mit der Funkstille</div>
+    <div><span class="lbl">Preheader</span> Warum Ghosting nichts über dich aussagt</div>
+  </div>
+  <div class="body">
+    <p>Hi <span class="ph">[Vorname]</span>,</p>
+    <p>kurze Frage. Hattest du das schon mal? Erst ein richtig gutes Gespräch, dann von heute auf morgen Stille. Keine Absage, keine Erklärung, einfach nichts mehr.</p>
+    <p>Die meisten Männer machen dann Folgendes. Sie lesen den Chatverlauf dreimal, suchen den Fehler bei sich und tragen das noch wochenlang mit sich rum. Ich habe das früher genauso gemacht.</p>
+    <p>Dann habe ich mir die Zahlen angeschaut. Mehr als jeder vierte Single gibt offen zu, schon mal jemanden geghostet zu haben. Aus Überforderung, aus Konfliktscheu, oder weil nebenher drei andere Gespräche laufen. Funkstille sagt fast immer etwas über den anderen und fast nie etwas über dich.</p>
+    <p>Seitdem habe ich eine einfache Regel. Jede Begegnung bekommt genau eine Nachfrage. Kommt nichts zurück, hake ich freundlich ab. Nicht nachjagen, nicht analysieren. Mein Merksatz dazu steht auch im Kompass. Eine Absage ist eine Information über die Passung, nicht über meinen Wert.</p>
+    <p>Diese eine Regel hat mir mehr Energie zurückgegeben als alles andere. Probier sie aus.</p>
+    <p>Bis bald<br>Angelo</p>
+  </div>
+</div>
+
+<div class="mail">
+  <div class="mailhead"><span class="mn">Mail 4</span><span class="when">Tag 7</span></div>
+  <div class="meta">
+    <div><span class="lbl">Betreff</span> „Bin ich dafür nicht zu alt?"</div>
+    <div><span class="lbl">Preheader</span> Die häufigste Frage, die mir Männer stellen</div>
+  </div>
+  <div class="body">
+    <p>Hi <span class="ph">[Vorname]</span>,</p>
+    <p>wenn ich mit Männern über den Neustart rede, kommt eine Frage fast immer. Ob der Zug nicht längst abgefahren ist. Mit Mitte 40, Anfang 50, nach einer langen Beziehung.</p>
+    <p>Ich verstehe, woher die Frage kommt. Die Dating-Apps fühlen sich an wie ein Spiel für 25-Jährige, und die Ratgeber da draußen klingen auch so.</p>
+    <p>Aber schau dir an, was du mitbringst, was ein 25-Jähriger nicht hat. Du weißt, wie eine Beziehung im Alltag funktioniert. Du hast einen Beruf, ein Leben, meistens auch finanzielle Ruhe. Du musst niemandem mehr etwas beweisen. Und die Frauen in deinem Alter suchen genau das. Keine Spielchen, sondern einen Mann, der weiß, wer er ist.</p>
+    <p>Das Problem ist nie das Alter. Das Problem ist, dass niemand einem zeigt, wie Dating in dieser Lebensphase wirklich geht. Ohne sich zu verbiegen und ohne die Apps zum Lebensinhalt zu machen.</p>
+    <p>Genau das baue ich gerade mit Neustart 40+. Sechs Module, drei Etappen. Erst das Fundament, dann echte Begegnungen, dann Dates, die keine Bewerbungsgespräche sind. Du stehst auf der Warteliste und erfährst als Erster, wenn es losgeht.</p>
+    <p>Bis bald<br>Angelo</p>
+    <p class="ps">PS. Wenn dich etwas Bestimmtes zurückhält, schreib es mir. Vielleicht wird genau daraus noch eine Lektion im Programm.</p>
+  </div>
+</div>
+
+<div class="mail">
+  <div class="mailhead"><span class="mn">Mail 5</span><span class="when">Tag 10</span></div>
+  <div class="meta">
+    <div><span class="lbl">Betreff</span> Wann es losgeht und was es kostet</div>
+    <div><span class="lbl">Preheader</span> Klartext zum Programm</div>
+  </div>
+  <div class="body">
+    <p>Hi <span class="ph">[Vorname]</span>,</p>
+    <p>heute Klartext, weil du auf der Warteliste stehst und ein Recht darauf hast zu wissen, was auf dich zukommt.</p>
+    <p>Neustart 40+ startet <span class="ph">[MONAT/ZEITRAUM]</span>. Es sind sechs Module mit Videos und Arbeitsblättern plus ein 30-Tage-Umsetzungsplan. Du bestimmst dein Tempo selbst. Gemacht für Berufstätige, rechne mit ein bis zwei Stunden pro Modul.</p>
+    <p>Was es nicht ist, sage ich dir genauso deutlich. Keine Aufreißer-Tricks, keine Masche und keine Garantie auf eine Partnerin. Wer dir so etwas verspricht, will nur dein Geld.</p>
+    <p>Zum Preis. Der reguläre Preis wird bei 249 Euro liegen. Als Wartelisten-Mitglied bekommst du zum Start einen Frühbucher-Preis, der danach nicht wiederkommt. Dazu gibt es eine 14-Tage-Geld-zurück-Garantie, ganz ohne Begründung.</p>
+    <p>Bis dahin bekommst du von mir einmal pro Woche eine Mail mit einem konkreten Impuls für deinen Neustart. Kein Verkaufsgeschwätz, versprochen.</p>
+    <p>Eine Bitte habe ich noch. Antworte mir auf eine Frage. Was müsste in dem Programm drin sein, damit es sich für dich richtig lohnt? Deine Antwort fließt direkt in die letzten Module ein.</p>
+    <p>Bis bald<br>Angelo</p>
+  </div>
+</div>
+
+<h2>Hinweise zur Einrichtung</h2>
+<ul>
+  <li>Absendername im Tool auf deinen echten Vornamen plus Programm stellen, etwa „Angelo von Neustart 40+". Mails von Menschen werden geöffnet, Mails von Marken nicht.</li>
+  <li>Die Antwort-Adresse muss ein echtes Postfach sein, kein noreply. Die Antworten auf Mail 1 und Mail 5 sind deine Marktforschung für den Kurs.</li>
+  <li>Nach Mail 5 in den wöchentlichen Newsletter übergehen. Ein Impuls pro Woche reicht, Qualität schlägt Frequenz.</li>
+  <li>Vor dem Launch kommen zwei bis drei Launch-Mails dazu. Die schreiben wir, sobald der Starttermin steht.</li>
+</ul>
+
+</div>

@@ -1,0 +1,37 @@
+# Caddy holt und erneuert die TLS-Zertifikate automatisch (Let's Encrypt).
+# Voraussetzung: A- und AAAA-Records von datingneustart.de zeigen auf den Server.
+
+www.datingneustart.de {
+	redir https://datingneustart.de{uri} permanent
+}
+
+datingneustart.de {
+	root * /srv/site
+	encode zstd gzip
+	file_server
+
+	# Kurz-URLs für Content und Ads
+	redir /kompass /#kompass
+	redir /neustart /
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	# Statische Dateien einen Tag cachen, HTML immer frisch
+	@static path *.css *.js *.woff2 *.png *.jpg *.svg *.pdf
+	header @static Cache-Control "public, max-age=86400"
+	header /*.html Cache-Control "no-cache"
+
+	log {
+		output file /data/access.log {
+			roll_size 10mb
+			roll_keep 5
+		}
+	}
+}
